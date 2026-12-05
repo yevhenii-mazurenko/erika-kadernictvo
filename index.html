@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Kaderníctvo Erika · návrh webu (koncept)</title>
+<meta name="description" content="Koncept webu pre Kaderníctvo Erika v Petržalke. Nie je to oficiálna stránka kaderníctva.">
+<style>
+  :root{
+    --bg:#f5f2ec; --card:#fffdf9; --ink:#1f2826; --muted:#69736f; --line:#e4ddd2;
+    --acc:#2e6b5e; --acc-2:#dbe9e3; --gold:#b8843a; --dark:#1f2826;
+    --sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.5}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+
+  .concept{background:var(--dark);color:#e3ece8;text-align:center;font-size:12px;padding:7px 12px}
+
+  header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0}
+  .logo{display:flex;flex-direction:column;line-height:1.1;white-space:nowrap}
+  .logo b{font-size:24px;font-weight:800;letter-spacing:.5px}
+  .logo b i{font-style:normal;color:var(--acc)}
+  .logo span{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-top:3px}
+  nav{display:flex;gap:26px;font-size:15px;color:var(--muted)}
+  nav a:hover{color:var(--ink)}
+  .right{display:flex;gap:12px;align-items:center}
+  .lang{display:flex;gap:2px;border:1px solid var(--line);border-radius:99px;padding:3px;background:#fff}
+  .lang button{position:relative;border:0;background:none;font:600 12px var(--sans);padding:5px 9px;border-radius:99px;color:var(--muted);cursor:pointer}
+  .lang button::after{content:'';position:absolute;inset:-9px 0}
+  .lang button.on{background:var(--dark);color:#fff}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--acc);color:#fff;
+       padding:14px 24px;border-radius:99px;font-weight:600;font-size:15px;border:1px solid var(--acc);cursor:pointer;font-family:var(--sans)}
+  .btn:hover{filter:brightness(.95)}
+  .btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:36px 0 70px}
+  .tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--acc);border:1px solid var(--acc-2);
+       padding:6px 14px;border-radius:99px;margin-bottom:22px;background:#fff}
+  .dot{width:8px;height:8px;border-radius:50%;background:#9aa5a1}
+  .dot.open{background:#2fa36b;box-shadow:0 0 0 3px rgba(47,163,107,.18)}
+  h1{font-weight:800;font-size:56px;line-height:1.05;letter-spacing:-1.5px}
+  h1 em{color:var(--acc);font-style:normal}
+  .lead{font-size:18px;color:var(--muted);margin:22px 0 30px;max-width:510px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .facts{display:flex;gap:34px;margin-top:40px;flex-wrap:wrap}
+  .facts div{font-size:13px;color:var(--muted)}
+  .facts strong{display:block;font-size:28px;color:var(--ink);font-weight:800}
+
+  .visual{position:relative;height:500px}
+  .blob{position:absolute;inset:0 40px 0 30px;border-radius:44px;
+        background:
+          radial-gradient(circle at 28% 30%, rgba(255,255,255,.45) 0 12%, transparent 13%),
+          radial-gradient(circle at 72% 64%, rgba(232,214,180,.55) 0 19%, transparent 20%),
+          linear-gradient(155deg,#7fb3a4 0%,#2e6b5e 55%,#173b34 100%)}
+  .blob::after{content:"";position:absolute;inset:18px;border-radius:30px;border:1px solid rgba(255,255,255,.4)}
+  .blob span{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);font-size:12px;color:#fff;opacity:.92;
+             background:rgba(31,40,38,.4);padding:5px 12px;border-radius:99px;white-space:nowrap}
+  .float{position:absolute;background:var(--card);border:1px solid var(--line);border-radius:18px;
+         padding:16px 18px;box-shadow:0 18px 40px rgba(23,59,52,.14);font-size:14px}
+  .f1{left:0;bottom:84px;width:240px}
+  .f2{right:0;top:56px;width:210px}
+  .float b{display:block}
+  .float small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+  .stars{color:#e0a43a;letter-spacing:2px}
+  .big{font-size:26px;font-weight:800}
+
+  section{padding:70px 0;border-top:1px solid var(--line)}
+  .kicker{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--acc);margin-bottom:10px;font-weight:600}
+  h2{font-weight:800;font-size:40px;line-height:1.15;letter-spacing:-.8px;margin-bottom:14px}
+  .sub{color:var(--muted);font-size:17px;margin-bottom:34px;max-width:660px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px}
+  .card h3{font-weight:700;font-size:21px;margin-bottom:12px}
+  .prices{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .prices .wide{grid-column:1 / -1}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  th{font-weight:600;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;text-align:right;padding:0 0 8px 12px}
+  th:first-child{text-align:left}
+  td{padding:10px 0;border-top:1px dashed var(--line);text-align:right;font-weight:700;white-space:nowrap}
+  td:first-child{text-align:left;font-weight:400;white-space:normal;padding-right:10px}
+  .row{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px dashed var(--line);font-size:15px}
+  .row span:last-child{font-weight:700;white-space:nowrap}
+  .note{margin-top:22px;font-size:14px;color:var(--muted)}
+
+  .who3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:28px}
+  .who3 .card b{display:block;font-size:19px;margin:10px 0 4px}
+  .who3 .card p{color:var(--muted);font-size:15px}
+  .ico{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--acc-2);color:var(--acc);font-weight:800}
+  .owner{display:flex;gap:22px;align-items:center}
+  .owner .ico{width:72px;height:72px;font-size:26px;flex:none}
+  .owner p{color:var(--muted);margin-top:6px;max-width:720px}
+  .owner q{display:block;margin-top:10px;font-weight:600;color:var(--ink);quotes:"„" "“"}
+
+  .book{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+  .book ul{list-style:none;color:var(--muted);margin:6px 0 0}
+  .book li{padding:6px 0}
+  .book li::before{content:"✓  ";color:var(--acc);font-weight:700}
+  form.card{display:grid;gap:12px;max-width:420px;margin:0 auto;width:100%;box-shadow:0 30px 60px rgba(23,59,52,.12)}
+  form .t{font-size:12px;color:var(--muted)}
+  form .h{font-weight:700;font-size:20px;margin-top:-6px}
+  label{font-size:13px;color:var(--muted);display:grid;gap:5px}
+  input,select{font:15px var(--sans);padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);width:100%}
+  input:focus,select:focus{outline:2px solid var(--acc-2);border-color:var(--acc)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .ok{display:none;background:var(--acc-2);color:var(--acc);border-radius:12px;padding:12px;font-size:14px}
+  .ok.show{display:block}
+
+  .visit{display:grid;grid-template-columns:1.1fr .9fr;gap:28px}
+  .map{border-radius:20px;overflow:hidden;border:1px solid var(--line);min-height:320px;background:#e6e2da}
+  .map iframe{width:100%;height:100%;min-height:320px;border:0;display:block}
+  .hours .row{font-size:16px}
+  .hours .row:first-of-type{border-top:0}
+  .contact{margin-top:22px;display:flex;gap:10px;flex-wrap:wrap}
+  .addr{font-size:15px;color:var(--muted);margin-bottom:14px}
+
+  footer{padding:30px 0 50px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+  .call-float{display:none}
+  @media (max-width:860px){
+    nav{display:none}
+    .hero,.book,.visit,.prices{grid-template-columns:1fr}
+    h1{font-size:38px}
+    .visual{height:360px}
+    .who3{grid-template-columns:1fr}
+    h2{font-size:30px}
+    .hdr-btn{display:none}
+    .f2{width:180px}
+    .logo b{font-size:20px}
+    .logo span{display:none}
+    .lang button{padding:5px 7px}
+    .facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:22px}
+    .facts strong{font-size:22px}
+    .facts div{font-size:12px}
+    .owner{flex-direction:column;align-items:flex-start}
+    .card{padding:20px}
+    table{font-size:14px}
+    th{font-size:10px;letter-spacing:0;padding-left:6px}
+    td{padding-left:6px}
+    .call-float{display:grid;place-items:center;position:fixed;right:16px;bottom:16px;width:56px;height:56px;border-radius:50%;
+                background:var(--acc);color:#fff;box-shadow:0 10px 24px rgba(23,59,52,.3);z-index:5}
+  }
+</style>
+</head>
+<body>
+<div class="concept" data-i="concept">Návrh webu pre Kaderníctvo Erika · koncept od Yevhenii Mazurenko · nie je to oficiálna stránka kaderníctva</div>
+<div class="wrap">
+  <header>
+    <a class="logo" href="#"><b>Kaderníctvo <i>Erika</i></b><span>Petržalka · Andrusovova 5</span></a>
+    <nav>
+      <a href="#cennik" data-i="nav1">Cenník</a>
+      <a href="#o-nas" data-i="nav2">O nás</a>
+      <a href="#objednat" data-i="nav3">Objednať sa</a>
+      <a href="#kontakt" data-i="nav4">Kontakt</a>
+    </nav>
+    <div class="right">
+      <div class="lang" role="group" aria-label="Language">
+        <button data-l="sk" class="on">SK</button><button data-l="uk">UA</button><button data-l="ru">RU</button><button data-l="en">EN</button>
+      </div>
+      <a class="btn hdr-btn" href="tel:+421905814786">0905 814 786</a>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div>
+      <span class="tag"><i class="dot" id="dot"></i><span id="status" data-i="tag">Po – Pi 14:00 – 18:00</span></span>
+      <h1 data-i="h1" data-html>Kaderníctvo pre celú rodinu v Petržalke. <em>Strih od 8 €.</em></h1>
+      <p class="lead" data-i="lead">Dámy, páni aj deti na Andrusovovej 5. Dlhoročná prax, férové ceny a motto, ktoré dodržíme: rýchlosť a precíznosť.</p>
+      <div class="cta">
+        <a class="btn" href="#objednat" data-i="cta1">Objednať sa →</a>
+        <a class="btn ghost" href="#cennik" data-i="cta2">Cenník</a>
+      </div>
+      <div class="facts">
+        <div><strong>4,8 ★</strong><span data-i="f1">85 recenzií na Google</span></div>
+        <div><strong>6 €</strong><span data-i="f2">detský strih</span></div>
+        <div><strong>3</strong><span data-i="f3">dámy · páni · deti</span></div>
+      </div>
+    </div>
+    <div class="visual">
+      <div class="blob"><span data-i="photo">tu budú fotky vašich účesov</span></div>
+      <div class="float f2"><div class="stars">★★★★★</div><span class="big">4,8</span><small data-i="fl0">85 recenzií na Google</small></div>
+      <div class="float f1"><b data-i="fl1">Objednávka aj mimo otváracích hodín</b><small data-i="fl2">Klientka nechá žiadosť ráno, vy zavoláte poobede</small></div>
+    </div>
+  </div>
+</div>
+
+<section id="cennik"><div class="wrap">
+  <div class="kicker" data-i="k1">Cenník</div>
+  <h2 data-i="h2a">Ceny podľa dĺžky vlasov, prehľadne</h2>
+  <p class="sub" data-i="sub1">Vaše aktuálne ceny v tabuľke, ktorú si klientka pozrie na mobile za pár sekúnd a vie, koľko zaplatí.</p>
+  <div class="prices">
+    <div class="card wide"><h3 data-i="c1">Dámy</h3>
+      <table>
+        <tr><th></th><th data-i="len1">Krátke</th><th data-i="len2">Stredné</th><th data-i="len3">Dlhé</th></tr>
+        <tr><td data-i="s1">Strihanie</td><td>9 €</td><td>12 €</td><td>14 €</td></tr>
+        <tr><td data-i="s2">Fúkaná</td><td>8 €</td><td>10 €</td><td>12 €</td></tr>
+        <tr><td data-i="s3">Vodová ondulácia</td><td>8 €</td><td>10 €</td><td>12 €</td></tr>
+        <tr><td data-i="s4">Trvalá ondulácia</td><td>18 €</td><td>22 €</td><td>24 €</td></tr>
+        <tr><td data-i="s5">Farbenie vlasov</td><td>18 €</td><td>22 €</td><td>24 €</td></tr>
+        <tr><td data-i="s6">Farbenie vlastnou farbou</td><td>10 €</td><td>12 €</td><td>14 €</td></tr>
+        <tr><td data-i="s7">Melír</td><td>24 €</td><td>26 €</td><td>30 €</td></tr>
+        <tr><td data-i="s8">Odfarbovanie</td><td>–</td><td>40 €</td><td>50 €</td></tr>
+      </table>
+    </div>
+    <div class="card"><h3 data-i="c2">Páni a deti</h3>
+      <div class="row"><span data-i="s9">Pánsky strih, základný</span><span>8 €</span></div>
+      <div class="row"><span data-i="s10">Pánsky strih, zložitý</span><span>12 €</span></div>
+      <div class="row"><span data-i="s11">Úprava brady a fúzov</span><span>3 €</span></div>
+      <div class="row"><span data-i="s12">Detský strih do 5 rokov</span><span>6 €</span></div>
+    </div>
+    <div class="card"><h3 data-i="c3">Doplnky</h3>
+      <div class="row"><span data-i="s13">Žehlenie vlasov, komplet</span><span>15 €</span></div>
+      <div class="row"><span data-i="s14">Regeneračný zábal</span><span>2 €</span></div>
+      <div class="row"><span data-i="s15">Sušenie vlasov</span><span>1,50 – 2,50 €</span></div>
+      <div class="row"><span data-i="s16">Umývanie · balzam</span><span>1,50 €</span></div>
+      <div class="row"><span data-i="s17">Gél · tužidlo · lak</span><span>1 €</span></div>
+    </div>
+  </div>
+  <p class="note" data-i="note">Ceny podľa vášho cenníka. Na skutočnom webe ich zmeníte sami za minútu, bez programátora.</p>
+</div></section>
+
+<section id="o-nas"><div class="wrap">
+  <div class="kicker" data-i="k2">O nás</div>
+  <h2 data-i="h2b">Strihá sa tu celá rodina</h2>
+  <div class="who3">
+    <div class="card"><div class="ico">♀</div><b data-i="w1">Dámy</b><p data-i="w1t">Strih, farba, melír, trvalá aj účes na oslavu.</p></div>
+    <div class="card"><div class="ico">♂</div><b data-i="w2">Páni</b><p data-i="w2t">Rýchly strih po práci a úprava brady.</p></div>
+    <div class="card"><div class="ico">☺</div><b data-i="w3">Deti</b><p data-i="w3t">Trpezlivo a s úsmevom, strih do 5 rokov za 6 €.</p></div>
+  </div>
+  <div class="card owner">
+    <div class="ico">E</div>
+    <div>
+      <b>Erika Rigóová</b> <span class="note" data-i="role">· majiteľka a kaderníčka</span>
+      <p data-i="about">Kaderníctvo s dlhoročnou praxou. Ak potrebujete zmenu, rada poradí, aký štýl účesu alebo odtieň farby sa vám hodí.</p>
+      <q data-i="motto">Rýchlosť a precíznosť.</q>
+    </div>
+  </div>
+</div></section>
+
+<section id="objednat"><div class="wrap book">
+  <div>
+    <div class="kicker" data-i="k3">Objednávka</div>
+    <h2 data-i="h2c">Kým strihate, telefón zvoní. Ráno ho nikto nezdvihne.</h2>
+    <p class="sub" data-i="sub3">Otvorené máte poobede, ale klientky hľadajú termín aj ráno a večer. Na webe nechajú žiadosť kedykoľvek a vy zavoláte späť, keď máte voľnú chvíľu.</p>
+    <ul>
+      <li data-i="li1">Žiadosť príde na váš e-mail aj ako SMS</li>
+      <li data-i="li2">Klientka vidí ceny vopred, netreba vysvetľovať do telefónu</li>
+      <li data-i="li3">Na mobile tlačidlo „Zavolať“ jedným dotykom</li>
+      <li data-i="li4">Bez reklamy cudzej firmy na spodku stránky</li>
+      <li data-i="li5">Web v slovenčine, ukrajinčine, ruštine aj angličtine</li>
+    </ul>
+  </div>
+  <form class="card" id="f">
+    <div class="t" data-i="ft">Ukážka formulára · nič sa neodošle</div>
+    <div class="h" data-i="fh">Chcem sa objednať</div>
+    <label><span data-i="l1">Služba</span>
+      <select id="svc">
+        <option data-i="o1">Dámsky strih</option><option data-i="o2">Farbenie</option><option data-i="o3">Melír</option>
+        <option data-i="o4">Pánsky strih</option><option data-i="o5">Detský strih</option>
+      </select></label>
+    <div class="two">
+      <label><span data-i="l2">Deň</span><input type="date" id="day"></label>
+      <label><span data-i="l3">Čas</span>
+        <select><option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option></select></label>
+    </div>
+    <label><span data-i="l4">Meno a telefón</span><input data-i="ph" placeholder="Jana, 0900 000 000"></label>
+    <button class="btn" type="submit" data-i="send">Odoslať žiadosť</button>
+    <div class="ok" id="ok" data-i="okmsg">Toto je ukážka. Na skutočnom webe by Erike prišla SMS a zavolala by vám späť.</div>
+  </form>
+</div></section>
+
+<section id="kontakt"><div class="wrap">
+  <div class="kicker" data-i="k4">Kontakt</div>
+  <h2>Andrusovova 5, Petržalka</h2>
+  <div class="visit">
+    <div class="map"><iframe title="Mapa" loading="lazy" src="https://www.google.com/maps?q=Andrusovova+5+851+01+Bratislava&output=embed"></iframe></div>
+    <div class="card hours">
+      <p class="addr">Andrusovova 5, 851 01 Bratislava – Petržalka</p>
+      <div class="row"><span data-i="d1">Pondelok – Piatok</span><span>14:00 – 18:00</span></div>
+      <div class="row"><span data-i="d2">Sobota</span><span data-i="closed">Zatvorené</span></div>
+      <div class="row"><span data-i="d3">Nedeľa</span><span data-i="closed">Zatvorené</span></div>
+      <div class="contact">
+        <a class="btn" href="tel:+421905814786" data-i="call">Zavolať</a>
+        <a class="btn ghost" href="#objednat" data-i="cta1">Objednať sa →</a>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<div class="wrap"><footer>
+  <span data-i="foot1">Koncept webu pre Kaderníctvo Erika. Ceny a kontakty sú prevzaté z verejnej stránky kaderníctva.</span>
+  <span data-i="foot2">Návrh: Yevhenii Mazurenko · yevhenii-mazurenko.github.io</span>
+</footer></div>
+
+<a class="call-float" href="tel:+421905814786" aria-label="Zavolať"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg></a>
+
+<script>
+const T = {
+  uk: {
+    concept:"Пропозиція сайту для Kaderníctvo Erika · концепт від Yevhenii Mazurenko · це не офіційний сайт перукарні",
+    nav1:"Ціни",nav2:"Про нас",nav3:"Записатися",nav4:"Контакти",
+    tag:"Пн – Пт 14:00 – 18:00",h1:"Перукарня для всієї родини в Петржалці. <em>Стрижка від 8 €.</em>",
+    lead:"Жінки, чоловіки й діти на Andrusovova 5. Багаторічний досвід, чесні ціни й девіз, якого дотримуємося: швидкість і точність.",
+    cta1:"Записатися →",cta2:"Ціни",f1:"85 відгуків у Google",f2:"дитяча стрижка",f3:"жінки · чоловіки · діти",
+    photo:"тут будуть фото ваших зачісок",fl0:"85 відгуків у Google",fl1:"Запис навіть поза робочими годинами",fl2:"Клієнтка залишає заявку зранку, ви передзвонюєте вдень",
+    k1:"Ціни",h2a:"Ціни за довжиною волосся, наочно",sub1:"Ваші актуальні ціни в таблиці, яку клієнтка переглядає на телефоні за кілька секунд і знає, скільки заплатить.",
+    c1:"Жінки",len1:"Коротке",len2:"Середнє",len3:"Довге",
+    s1:"Стрижка",s2:"Укладка феном",s3:"Холодна завивка",s4:"Хімічна завивка",s5:"Фарбування",s6:"Фарбування своєю фарбою",s7:"Мелірування",s8:"Знебарвлення",
+    c2:"Чоловіки й діти",s9:"Чоловіча стрижка, базова",s10:"Чоловіча стрижка, складна",s11:"Борода й вуса",s12:"Дитяча стрижка до 5 років",
+    c3:"Додатково",s13:"Випрямлення волосся, повне",s14:"Відновлювальна маска",s15:"Сушіння волосся",s16:"Миття · бальзам",s17:"Гель · мус · лак",
+    note:"Ціни з вашого прайсу. На справжньому сайті ви зміните їх самі за хвилину, без програміста.",
+    k2:"Про нас",h2b:"Тут стрижеться вся родина",w1:"Жінки",w1t:"Стрижка, фарбування, мелірування, хімія й зачіска на свято.",w2:"Чоловіки",w2t:"Швидка стрижка після роботи й корекція бороди.",w3:"Діти",w3t:"Терпляче й з усмішкою, стрижка до 5 років за 6 €.",
+    role:"· власниця й перукарка",about:"Перукарня з багаторічним досвідом. Якщо хочете змін, Еріка підкаже, який стиль зачіски чи відтінок фарби вам пасує.",motto:"Швидкість і точність.",
+    k3:"Запис",h2c:"Поки ви стрижете, телефон дзвонить. Зранку його ніхто не бере.",
+    sub3:"Ви працюєте вдень, а клієнтки шукають час і зранку, і ввечері. На сайті вони залишать заявку будь-коли, а ви передзвоните, коли буде вільна хвилина.",
+    li1:"Заявка приходить вам на e-mail і SMS",li2:"Клієнтка бачить ціни заздалегідь, не треба пояснювати по телефону",li3:"На телефоні кнопка «Подзвонити» в один дотик",li4:"Без реклами чужої компанії внизу сторінки",li5:"Сайт словацькою, українською, російською та англійською",
+    ft:"Приклад форми · нічого не надсилається",fh:"Хочу записатися",l1:"Послуга",l2:"День",l3:"Час",l4:"Імʼя і телефон",ph:"Яна, 0900 000 000",
+    o1:"Жіноча стрижка",o2:"Фарбування",o3:"Мелірування",o4:"Чоловіча стрижка",o5:"Дитяча стрижка",
+    send:"Надіслати заявку",okmsg:"Це приклад. На справжньому сайті Еріці прийшла б SMS, і вона б вам передзвонила.",
+    k4:"Контакти",d1:"Понеділок – Пʼятниця",d2:"Субота",d3:"Неділя",closed:"Зачинено",call:"Подзвонити",
+    foot1:"Концепт сайту для Kaderníctvo Erika. Ціни й контакти взяті з відкритої сторінки перукарні.",foot2:"Пропозиція: Yevhenii Mazurenko · yevhenii-mazurenko.github.io",
+    open:"Зараз відчинено · до 18:00",closedNow:"Зараз зачинено · Пн – Пт 14:00 – 18:00"
+  },
+  ru: {
+    concept:"Предложение сайта для Kaderníctvo Erika · концепт от Yevhenii Mazurenko · это не официальный сайт парикмахерской",
+    nav1:"Цены",nav2:"О нас",nav3:"Записаться",nav4:"Контакты",
+    tag:"Пн – Пт 14:00 – 18:00",h1:"Парикмахерская для всей семьи в Петржалке. <em>Стрижка от 8 €.</em>",
+    lead:"Женщины, мужчины и дети на Andrusovova 5. Многолетний опыт, честные цены и девиз, которого держимся: скорость и точность.",
+    cta1:"Записаться →",cta2:"Цены",f1:"85 отзывов в Google",f2:"детская стрижка",f3:"женщины · мужчины · дети",
+    photo:"здесь будут фото ваших причёсок",fl0:"85 отзывов в Google",fl1:"Запись даже вне рабочих часов",fl2:"Клиентка оставляет заявку утром, вы перезваниваете днём",
+    k1:"Цены",h2a:"Цены по длине волос, наглядно",sub1:"Ваши актуальные цены в таблице, которую клиентка смотрит с телефона за пару секунд и знает, сколько заплатит.",
+    c1:"Женщины",len1:"Короткие",len2:"Средние",len3:"Длинные",
+    s1:"Стрижка",s2:"Укладка феном",s3:"Холодная завивка",s4:"Химическая завивка",s5:"Окрашивание",s6:"Окрашивание своей краской",s7:"Мелирование",s8:"Обесцвечивание",
+    c2:"Мужчины и дети",s9:"Мужская стрижка, базовая",s10:"Мужская стрижка, сложная",s11:"Борода и усы",s12:"Детская стрижка до 5 лет",
+    c3:"Дополнительно",s13:"Выпрямление волос, полное",s14:"Восстанавливающая маска",s15:"Сушка волос",s16:"Мытьё · бальзам",s17:"Гель · мусс · лак",
+    note:"Цены из вашего прайса. На настоящем сайте вы поменяете их сами за минуту, без программиста.",
+    k2:"О нас",h2b:"Здесь стрижётся вся семья",w1:"Женщины",w1t:"Стрижка, окрашивание, мелирование, химия и причёска на праздник.",w2:"Мужчины",w2t:"Быстрая стрижка после работы и коррекция бороды.",w3:"Дети",w3t:"Терпеливо и с улыбкой, стрижка до 5 лет за 6 €.",
+    role:"· владелица и парикмахер",about:"Парикмахерская с многолетним опытом. Если хотите перемен, Эрика подскажет, какой стиль причёски или оттенок краски вам подойдёт.",motto:"Скорость и точность.",
+    k3:"Запись",h2c:"Пока вы стрижёте, телефон звонит. Утром его никто не берёт.",
+    sub3:"Вы работаете днём, а клиентки ищут время и утром, и вечером. На сайте они оставят заявку когда угодно, а вы перезвоните, когда будет свободная минута.",
+    li1:"Заявка приходит вам на e-mail и SMS",li2:"Клиентка видит цены заранее, не нужно объяснять по телефону",li3:"На телефоне кнопка «Позвонить» в одно касание",li4:"Без рекламы чужой компании внизу страницы",li5:"Сайт на словацком, украинском, русском и английском",
+    ft:"Пример формы · ничего не отправляется",fh:"Хочу записаться",l1:"Услуга",l2:"День",l3:"Время",l4:"Имя и телефон",ph:"Яна, 0900 000 000",
+    o1:"Женская стрижка",o2:"Окрашивание",o3:"Мелирование",o4:"Мужская стрижка",o5:"Детская стрижка",
+    send:"Отправить заявку",okmsg:"Это пример. На настоящем сайте Эрике пришла бы SMS, и она бы вам перезвонила.",
+    k4:"Контакты",d1:"Понедельник – Пятница",d2:"Суббота",d3:"Воскресенье",closed:"Закрыто",call:"Позвонить",
+    foot1:"Концепт сайта для Kaderníctvo Erika. Цены и контакты взяты с открытой страницы парикмахерской.",foot2:"Предложение: Yevhenii Mazurenko · yevhenii-mazurenko.github.io",
+    open:"Сейчас открыто · до 18:00",closedNow:"Сейчас закрыто · Пн – Пт 14:00 – 18:00"
+  },
+  en: {
+    concept:"Website proposal for Kaderníctvo Erika · concept by Yevhenii Mazurenko · not the salon's official site",
+    nav1:"Prices",nav2:"About",nav3:"Book",nav4:"Contact",
+    tag:"Mon – Fri 14:00 – 18:00",h1:"A hair salon for the whole family in Petržalka. <em>Haircuts from €8.</em>",
+    lead:"Women, men and kids at Andrusovova 5. Years of experience, fair prices and a motto we keep: fast and precise.",
+    cta1:"Book a visit →",cta2:"Prices",f1:"85 reviews on Google",f2:"kids' haircut",f3:"women · men · kids",
+    photo:"photos of your haircuts go here",fl0:"85 reviews on Google",fl1:"Bookings even outside opening hours",fl2:"Clients leave a request in the morning, you call back in the afternoon",
+    k1:"Prices",h2a:"Prices by hair length, at a glance",sub1:"Your current prices in a table that clients check on their phone in seconds, so they know what they'll pay.",
+    c1:"Women",len1:"Short",len2:"Medium",len3:"Long",
+    s1:"Haircut",s2:"Blow-dry",s3:"Water wave set",s4:"Perm",s5:"Hair colouring",s6:"Colouring with own dye",s7:"Highlights",s8:"Bleaching",
+    c2:"Men & kids",s9:"Men's haircut, basic",s10:"Men's haircut, complex",s11:"Beard & moustache trim",s12:"Kids' haircut, under 5",
+    c3:"Extras",s13:"Hair straightening, full",s14:"Repair hair mask",s15:"Hair drying",s16:"Wash · conditioner",s17:"Gel · mousse · spray",
+    note:"Prices from your price list. On the real site you change them yourself in a minute, no developer needed.",
+    k2:"About",h2b:"The whole family gets their hair done here",w1:"Women",w1t:"Cuts, colour, highlights, perms and styling for special days.",w2:"Men",w2t:"A quick cut after work and a beard trim.",w3:"Kids",w3t:"Patient and friendly, haircut under 5 for €6.",
+    role:"· owner and hairdresser",about:"A salon with years of experience. If you want a change, Erika will suggest the hairstyle or colour shade that suits you.",motto:"Fast and precise.",
+    k3:"Booking",h2c:"While you're cutting hair, the phone rings. In the morning, nobody picks up.",
+    sub3:"You're open in the afternoon, but clients look for a slot in the morning and evening too. On the site they leave a request any time, and you call back when you have a free minute.",
+    li1:"Requests arrive by e-mail and SMS",li2:"Clients see prices upfront, no explaining over the phone",li3:"A one-tap “Call” button on mobile",li4:"No other company's ad at the bottom of the page",li5:"Website in Slovak, Ukrainian, Russian and English",
+    ft:"Form preview · nothing is sent",fh:"I'd like to book",l1:"Service",l2:"Day",l3:"Time",l4:"Name and phone",ph:"Jana, 0900 000 000",
+    o1:"Women's haircut",o2:"Colouring",o3:"Highlights",o4:"Men's haircut",o5:"Kids' haircut",
+    send:"Send request",okmsg:"This is a preview. On the real site Erika would get an SMS and call you back.",
+    k4:"Contact",d1:"Monday – Friday",d2:"Saturday",d3:"Sunday",closed:"Closed",call:"Call",
+    foot1:"Website concept for Kaderníctvo Erika. Prices and contacts come from the salon's public page.",foot2:"Proposal: Yevhenii Mazurenko · yevhenii-mazurenko.github.io",
+    open:"Open now · until 18:00",closedNow:"Closed now · Mon – Fri 14:00 – 18:00"
+  }
+};
+const SK = {open:"Teraz otvorené · do 18:00", closedNow:"Teraz zatvorené · Po – Pi 14:00 – 18:00"};
+const els = [...document.querySelectorAll('[data-i]')];
+els.forEach(e => e.dataset.sk = e.dataset.html !== undefined ? e.innerHTML : (e.placeholder !== undefined && e.tagName === 'INPUT' ? e.placeholder : e.textContent));
+let lang = 'sk';
+function status(){
+  // Bratislava time: open Mon–Fri 14–18
+  const now = new Date(new Date().toLocaleString('en-US', {timeZone:'Europe/Bratislava'}));
+  const d = now.getDay(), h = now.getHours();
+  const open = d >= 1 && d <= 5 && h >= 14 && h < 18;
+  const dict = lang === 'sk' ? SK : T[lang];
+  document.getElementById('status').textContent = open ? dict.open : dict.closedNow;
+  document.getElementById('dot').classList.toggle('open', open);
+}
+function setLang(l){
+  lang = l;
+  els.forEach(e => {
+    const v = l === 'sk' ? e.dataset.sk : (T[l][e.dataset.i] ?? e.dataset.sk);
+    if (e.tagName === 'INPUT') e.placeholder = v;
+    else if (e.dataset.html !== undefined) e.innerHTML = v; else e.textContent = v;
+  });
+  document.documentElement.lang = l;
+  document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.l === l));
+  history.replaceState(null, '', l === 'sk' ? location.pathname : '#' + l);
+  status();
+}
+document.querySelectorAll('.lang button').forEach(b => b.onclick = () => setLang(b.dataset.l));
+document.getElementById('f').onsubmit = e => { e.preventDefault(); document.getElementById('ok').classList.add('show'); };
+// date picker: from tomorrow, weekdays are what matter
+const t = new Date(); t.setDate(t.getDate() + 1); document.getElementById('day').min = t.toISOString().slice(0,10);
+const start = location.hash.slice(1);
+if (T[start]) setLang(start); else status();
+</script>
+</body>
+</html>
