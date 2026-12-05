@@ -3,7 +3,7 @@
 Концепт сайта для Kaderníctvo Erika (Petržalka, Andrusovova 5, хозяйка Erika Rigóová), чтобы показать при визите.
 Это **не** официальный сайт: сверху баннер «koncept», в коде `noindex`.
 
-- **Живая версия:** пока не опубликована (лежит локально). Публикуем только после «да»: репозиторий `erika-kadernictvo` → GitHub Pages.
+- **Живая версия:** https://yevhenii-mazurenko.github.io/erika-kadernictvo/ (GitHub Pages; по-русски: `#ru`)
 - **Стек:** один `index.html`, без библиотек. Языки SK / UA / RU / EN (кнопки или `#uk`, `#ru`, `#en`).
 - **Данные (проверено 2026-12-05):** цены, часы, контакты и текст «о нас» — с их сайта kadernictvoerika-sk.webnode.sk (цены «platný od 1. mája 2022»). Рейтинг 4,8 (85) — Google Maps.
 - **Главные аргументы:**
